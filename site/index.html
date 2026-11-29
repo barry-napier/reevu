@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reevu · A bullet journal for slow attention</title>
+<meta name="description" content="Reevu is a quiet bullet journal for iPhone, iPad and Mac. Tasks, notes, events, habits and lists, on paper-like pages. Synced through your own iCloud. No account.">
+<link rel="canonical" href="https://reevu.bnapier.dev/">
+<meta property="og:title" content="Reevu">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://reevu.bnapier.dev/">
+<meta property="og:description" content="A bullet journal for slow attention. Write it down. Read it back. Do it again.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>
+  try { const t = localStorage.getItem('reevu.theme'); if (t) document.documentElement.dataset.theme = t } catch {}
+</script>
+<script src="main.js" defer></script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="wordmark" href="#top">reevu</a>
+  <span class="spacer"></span>
+  <a class="wide" href="#pages">Pages</a>
+  <a class="wide" href="#privacy">Privacy</a>
+  <a href="#get">Get it</a>
+  <button id="theme" type="button" aria-label="Change the look. Now: paper">Paper</button>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <p class="caps" id="greeting">Good morning</p>
+    <h1 class="display-xl" aria-label="Reevu">ree<span class="dim">·</span>vu</h1>
+    <div class="hero-foot">
+      <p class="lede">A bullet journal for <mark>slow attention.</mark> Write it down. Read it back. Do it again.</p>
+      <div class="hero-actions">
+        <a class="btn ink" href="#get">Get Reevu <span aria-hidden="true">→</span></a>
+        <p class="hand">for iPhone, iPad and Mac</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- A real page you can use: tap tasks, add a line, write the end-of-day note. -->
+  <section class="today-wrap" aria-label="Try a page of Reevu">
+    <div class="sheet today" id="today">
+      <div class="day-head">
+        <span class="caps" id="dow">Wednesday</span>
+        <span class="rule"></span>
+        <span class="caps soft" id="month">Apr 2026</span>
+      </div>
+      <div class="day-big">
+        <span class="display-num" id="daynum">22</span>
+        <span class="tally"><span class="caps soft">Tasks</span><b id="tally">1<span>/4</span></b></span>
+      </div>
+      <hr class="soft">
+      <ul class="bullets" id="entries">
+        <li><button type="button" data-kind="task">Buy groceries</button></li>
+        <li><button type="button" data-kind="done">Morning pages</button></li>
+        <li><button type="button" data-kind="event" class="important">4:40pm, studio review</button></li>
+        <li><button type="button" data-kind="task">Sketch one idea</button></li>
+        <li><button type="button" data-kind="note"><mark>Small loops beat big plans</mark></button></li>
+        <li><button type="button" data-kind="task">Reply about the icons</button></li>
+      </ul>
+      <form class="add" id="add">
+        <span class="plus" aria-hidden="true">+</span>
+        <label class="sr" for="new">New item</label>
+        <input id="new" autocomplete="off" placeholder="new item">
+      </form>
+      <hr>
+      <p class="caps label">Reevu · end of day</p>
+      <label class="sr" for="reflect">End of day note</label>
+      <textarea id="reflect" class="reflect" rows="2" placeholder="tap to reflect…">Studio review went better than I thought.</textarea>
+      <p class="caps hint">Try it: tap a task to finish it</p>
+    </div>
+    <aside class="today-notes" aria-label="How the bullets work">
+      <p class="caps">Five marks</p>
+      <ul class="key">
+        <li><i class="g task"></i><b>Task</b><span>something to do</span></li>
+        <li><i class="g done"></i><b>Done</b><span>tap a task to cross it off</span></li>
+        <li><i class="g note"></i><b>Note</b><span>a thought, a thing you learned</span></li>
+        <li><i class="g event"></i><b>Event</b><span>something with a time</span></li>
+        <li><i class="g migrated"></i><b>Moved</b><span>carried to another day</span></li>
+      </ul>
+      <p class="margin hand">Hold any line to mark it important, highlight it, or move it to tomorrow.</p>
+    </aside>
+  </section>
+
+  <section class="section" id="pages">
+    <div class="section-head">
+      <h2 class="display">The pages</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="intro">The same pages as a paper journal. None of the setup.</p>
+
+    <div class="pages">
+      <article class="sheet card">
+        <p class="caps">01 · This month</p>
+        <h3 class="display-sm">April</h3>
+        <ol class="month">
+          <li><span class="n">01</span><span class="t">Quarter kickoff</span></li>
+          <li class="q"><span class="n">04</span><span class="t"></span></li>
+          <li><span class="n">07</span><span class="t">Dentist, 9:30am</span></li>
+          <li><span class="n">14</span><span class="t"><mark>Design review</mark></span></li>
+          <li><span class="n">18</span><span class="t">Weekend away</span></li>
+          <li><span class="n boxed">22</span><span class="t">Studio review</span></li>
+          <li><span class="n">25</span><span class="t">Mum’s birthday</span></li>
+        </ol>
+        <p class="card-foot">Every day of the month on one page. Tap a day to open it.</p>
+      </article>
+
+      <article class="sheet card">
+        <p class="caps">02 · Future log</p>
+        <h3 class="display-sm">Future</h3>
+        <div class="future">
+          <p class="tab">May <span>3</span></p>
+          <p class="row"><span class="n">01</span>Q2 planning</p>
+          <p class="row"><span class="n boxed">15</span><mark>Ship v1.2</mark></p>
+          <p class="row"><span class="n">28</span>Friend’s wedding</p>
+          <p class="tab">June <span>2</span></p>
+          <p class="row"><span class="n">14</span>Holiday</p>
+          <p class="row"><span class="n">30</span>Mid-year review</p>
+        </div>
+        <p class="card-foot">The next six months, at a glance.</p>
+      </article>
+
+      <article class="sheet card">
+        <p class="caps">03 · Habits</p>
+        <h3 class="display-sm">Habits</h3>
+        <div class="habit">
+          <p><b>Morning pages</b><span id="habit-count">0/22</span></p>
+          <div class="cells" id="cells" role="group" aria-label="Morning pages, days of April"></div>
+        </div>
+        <p class="card-foot">One square a day. Tap one to fill it.</p>
+      </article>
+
+      <article class="sheet card">
+        <p class="caps">04 · Index</p>
+        <h3 class="display-sm">Index</h3>
+        <ol class="index">
+          <li><span class="n">01</span><span>Books to read<small>14 items</small></span></li>
+          <li><span class="n">02</span><span>Films this year<small>8 items</small></span></li>
+          <li><span class="n">03</span><span>Coffee shops<small>11 items</small></span></li>
+          <li><span class="n">04</span><span>Gift ideas<small>4 items</small></span></li>
+        </ol>
+        <p class="card-foot">Your own lists, for anything that is not a day.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sizes">
+    <div class="section-head">
+      <h2 class="display">Any size</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="sizes">
+      <figure>
+        <div class="frame phone" aria-hidden="true"><i class="col"></i><i class="tabs"></i></div>
+        <figcaption><b>iPhone</b>One page at a time. Tabs at the bottom, and a + to write.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame tablet" aria-hidden="true"><i class="side"></i><i class="col"></i></div>
+        <figcaption><b>iPad</b>The index sits beside the page, like a tab in a notebook.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame desk" aria-hidden="true"><i class="side"></i><i class="col"></i><i class="week"></i></div>
+        <figcaption><b>Mac</b>The week and your habits stay open on the right. ⌘N writes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="privacy">
+    <div class="section-head">
+      <h2 class="display">Yours only</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="privacy">
+      <p class="hand big">“The life you live is the life you write down.”</p>
+      <ul class="plain">
+        <li><b>No account.</b> Open it and write.</li>
+        <li><b>Your iCloud, not ours.</b> Your journal is saved on your device and syncs through your own iCloud. We have no server to send it to.</li>
+        <li><b>No tracking.</b> No ads, no analytics, no streak nagging.</li>
+        <li><b>Three looks.</b> Paper, Light and Dark. Try the button at the top.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section get" id="get">
+    <div class="sheet get-card">
+      <p class="caps">Coming soon</p>
+      <h2 class="display">Open journal</h2>
+      <p>Reevu is on its way to the App Store, for iPhone, iPad and Mac. It needs iOS 26 or macOS 26.</p>
+      <p class="hand">see you on the first page.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="wordmark">reevu</span>
+  <span>A bullet journal for slow attention.</span>
+  <span class="spacer"></span>
+  <span>Made by Barry Napier</span>
+</footer>
+
+</body>
+</html>

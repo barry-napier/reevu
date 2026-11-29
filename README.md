@@ -67,3 +67,8 @@ cd site && vercel deploy --prod
 Fonts: [Manrope](https://github.com/googlefonts/manrope) and
 [Caveat](https://github.com/googlefonts/caveat), both under the SIL Open Font
 License (see `Reevu/Fonts`).
+
+## License
+
+MIT. See [LICENSE](LICENSE). The fonts keep their own license, the SIL Open
+Font License.
